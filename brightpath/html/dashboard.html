@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Đào Hải Đăng" />
+    <meta name="description" content="Bảng điều khiển khu vực quản trị trung tâm ngoại ngữ BrightPath." />
+    <title>Tổng quan – Quản trị BrightPath</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+
+  <body class="admin">
+    <div class="admin__shell">
+      <!-- ================= SIDEBAR ================= -->
+      <aside class="sidebar" id="sidebar" aria-label="Khu vực điều hướng quản trị">
+        <div class="sidebar__brand">
+          <a class="logo" href="index.html">
+            <span class="logo__mark">B</span>
+            <span class="logo__text">
+              <span class="logo__name">BrightPath</span>
+              <span class="logo__sub">Language Center</span>
+            </span>
+          </a>
+        </div>
+
+        <nav class="sidebar__nav" aria-label="Điều hướng quản trị">
+          <a class="sidebar__item sidebar__item--active" href="dashboard.html" aria-current="page">Tổng quan</a>
+          <p class="sidebar__group" id="group-manage">Phân hệ quản lý</p>
+          <ul class="sidebar__list" aria-labelledby="group-manage">
+            <li><a class="sidebar__item" href="../admin-html/courses.html">Quản lý khóa học</a></li>
+            <li><a class="sidebar__item" href="../admin-html/classes.html">Quản lý lớp học</a></li>
+            <li><a class="sidebar__item" href="../admin-html/teachers.html">Quản lý giáo viên</a></li>
+            <li><a class="sidebar__item" href="../admin-html/students.html">Quản lý học viên</a></li>
+            <li><a class="sidebar__item" href="../admin-html/rooms.html">Quản lý phòng học</a></li>
+            <li><a class="sidebar__item" href="../admin-html/schedules.html">Quản lý lịch học</a></li>
+            <li><a class="sidebar__item" href="../admin-html/news.html">Quản lý tin tức</a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar__user">
+          <span class="avatar" aria-hidden="true">HĐ</span>
+          <div>
+            <p class="sidebar__user-name">Đào Hải Đăng</p>
+            <p class="sidebar__user-role">Quản trị viên</p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="admin__main">
+        <!-- ================= HEADER ================= -->
+        <header class="admin-header">
+          <div class="admin-header__inner">
+            <div class="admin-header__left">
+              <button class="icon-btn" type="button" id="sidebar-toggle" aria-label="Mở menu quản trị">☰</button>
+              <div>
+                <p class="admin-header__title">Khu vực quản trị</p>
+                <p class="admin-header__sub">Dữ liệu minh hoạ – chưa có xác thực tài khoản</p>
+              </div>
+            </div>
+
+            <div class="admin-header__right">
+              <a class="btn btn--ghost btn--sm" href="index.html">Xem website</a>
+              <div class="admin-user">
+                <span class="avatar avatar--sm" aria-hidden="true">HĐ</span>
+                <span>
+                  <span class="admin-user__name">Đào Hải Đăng</span>
+                  <span class="admin-user__role">Quản trị viên</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- ================= NỘI DUNG ================= -->
+        <main class="admin__content">
+          <div class="admin__container">
+            <section class="banner" aria-labelledby="page-title">
+              <p class="banner__eyebrow">Bảng điều khiển</p>
+              <h1 class="banner__title" id="page-title">Tổng quan</h1>
+              <p class="banner__sub">Xin chào Đào Hải Đăng, đây là tình hình hoạt động hiện tại của trung tâm.</p>
+            </section>
+
+            <section aria-labelledby="stat-title">
+              <h2 class="sr-only" id="stat-title">Số liệu tổng quan</h2>
+              <dl class="stat-grid">
+                <div class="stat">
+                  <dt class="stat__label">Tổng khóa học</dt>
+                  <dd class="stat__value" id="stat-courses">6</dd>
+                  <dd class="stat__hint" id="hint-courses">5 khóa đang mở tuyển sinh</dd>
+                </div>
+                <div class="stat">
+                  <dt class="stat__label">Lớp đang hoạt động</dt>
+                  <dd class="stat__value" id="stat-classes">4</dd>
+                  <dd class="stat__hint" id="hint-classes">6 lớp trong hệ thống</dd>
+                </div>
+                <div class="stat">
+                  <dt class="stat__label">Học viên đang học</dt>
+                  <dd class="stat__value" id="stat-students">5</dd>
+                  <dd class="stat__hint" id="hint-students">6 hồ sơ học viên</dd>
+                </div>
+                <div class="stat">
+                  <dt class="stat__label">Lịch học đã xếp</dt>
+                  <dd class="stat__value" id="stat-schedules">7</dd>
+                  <dd class="stat__hint" id="hint-schedules">5 phòng học đang quản lý</dd>
+                </div>
+              </dl>
+            </section>
+
+            <div class="admin__grid">
+              <section class="panel" aria-labelledby="class-title">
+                <header class="panel__head">
+                  <h2 class="panel__title" id="class-title">Lớp học đang hoạt động</h2>
+                  <span class="panel__meta">4 lớp</span>
+                </header>
+                <div class="table-wrap">
+                  <table class="table">
+                    <caption class="sr-only">Danh sách lớp học đang hoạt động tại trung tâm</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Mã lớp</th>
+                        <th scope="col">Khóa học</th>
+                        <th scope="col">Giáo viên</th>
+                        <th scope="col">Phòng</th>
+                        <th scope="col">Sĩ số</th>
+                        <th scope="col">Trạng thái</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dash-class-rows"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <div class="admin__aside">
+                <section class="panel" aria-labelledby="schedule-title">
+                  <header class="panel__head">
+                    <h2 class="panel__title" id="schedule-title">Lịch học sắp tới</h2>
+                    <span class="panel__meta">5 buổi</span>
+                  </header>
+                  <ul class="list" id="dash-schedules"></ul>
+                </section>
+
+                <section class="panel" aria-labelledby="news-title">
+                  <header class="panel__head">
+                    <h2 class="panel__title" id="news-title">Tin tức mới nhất</h2>
+                  </header>
+                  <ul class="list" id="dash-news"></ul>
+                </section>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlay" hidden></div>
+
+    <script src="../js/admin-store.js"></script>
+    <script src="../js/dashboard.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

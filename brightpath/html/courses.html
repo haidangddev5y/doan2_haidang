@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Đào Hải Đăng" />
+    <meta name="description" content="Danh sách khóa học tiếng Anh, tiếng Nhật đang mở tại Trung tâm Ngoại ngữ BrightPath: trình độ, thời lượng và học phí." />
+    <title>Khóa học – BrightPath Language Center</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/public.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+  </head>
+
+  <body>
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="index.html">
+          <span class="logo__mark">B</span>
+          <span class="logo__text">
+            <span class="logo__name">BrightPath</span>
+            <span class="logo__sub">Language Center</span>
+          </span>
+        </a>
+
+        <nav class="nav" id="main-nav" aria-label="Điều hướng chính">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="about.html">Giới thiệu</a></li>
+            <li><a class="nav__link nav__link--active" href="courses.html" aria-current="page">Khóa học</a></li>
+            <li><a class="nav__link" href="classes.html">Lớp học</a></li>
+            <li><a class="nav__link" href="teachers.html">Giáo viên</a></li>
+            <li><a class="nav__link" href="news.html">Tin tức</a></li>
+            <li><a class="nav__link" href="contact.html">Liên hệ</a></li>
+          </ul>
+          <a class="btn btn--primary nav__cta" href="dashboard.html">Khu vực quản trị</a>
+        </nav>
+
+        <div class="header__actions">
+          <a class="btn btn--primary header__cta" href="dashboard.html">Khu vực quản trị</a>
+          <button class="icon-btn" type="button" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Mở menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= ĐẦU TRANG ================= -->
+      <section class="page-head">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="index.html">Trang chủ</a></li>
+              <li aria-current="page">Khóa học</li>
+            </ol>
+          </nav>
+          <h1 class="page-head__title">Khóa học tại BrightPath</h1>
+          <p class="page-head__sub">
+            Danh sách các khóa học đang được trung tâm mở tuyển sinh. Mỗi khóa học có kiểm tra đầu vào, lộ trình theo cấp độ
+            và học phí niêm yết rõ ràng.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= BỘ LỌC ================= -->
+      <section class="section section--plain" aria-labelledby="course-list-title">
+        <div class="container">
+          <h2 class="sr-only" id="course-list-title">Tìm kiếm và lọc danh sách khóa học</h2>
+
+          <form class="filters" id="course-filters" role="search">
+            <div class="field">
+              <label for="course-q">Tìm khóa học</label>
+              <input id="course-q" type="search" placeholder="Ví dụ: giao tiếp, IELTS, tiếng Nhật" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="course-level">Trình độ</label>
+              <select id="course-level">
+                <option value="">Tất cả trình độ</option>
+                <option value="so-cap">Sơ cấp</option>
+                <option value="trung-cap">Trung cấp</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="course-group">Nhóm khóa học</label>
+              <select id="course-group">
+                <option value="">Tất cả nhóm</option>
+                <option value="tieng-anh">Tiếng Anh</option>
+                <option value="tieng-nhat">Tiếng Nhật</option>
+              </select>
+            </div>
+            <p class="filters__actions">
+              <button class="btn btn--ghost" type="reset">Xoá bộ lọc</button>
+            </p>
+          </form>
+
+          <p class="filters__result" id="course-count" aria-live="polite">Hiển thị 6 khóa học</p>
+
+          <!-- ================= DANH SÁCH KHÓA HỌC ================= -->
+          <div class="course-grid" id="course-list"></div>
+
+          <p class="empty" id="course-empty" hidden>
+            Không tìm thấy khóa học phù hợp. Vui lòng thử từ khoá khác hoặc xoá bộ lọc.
+          </p>
+
+          <p class="note">
+            Danh sách trên chỉ gồm các khóa học đang ở trạng thái công khai. Học phí đã bao gồm giáo trình; trung tâm không
+            nhận đăng ký trực tuyến, vui lòng liên hệ để được tư vấn và xếp lớp.
+          </p>
+
+          <div class="cta-band mt-lg">
+            <div>
+              <h2>Chưa biết chọn khóa học nào?</h2>
+              <p>Để lại thông tin, trung tâm sẽ kiểm tra trình độ và tư vấn lộ trình phù hợp.</p>
+            </div>
+            <p><a class="btn btn--gradient" href="contact.html">Liên hệ tư vấn</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div>
+          <a class="logo" href="index.html">
+            <span class="logo__mark">B</span>
+            <span class="logo__text">
+              <span class="logo__name">BrightPath</span>
+              <span class="logo__sub">Language Center</span>
+            </span>
+          </a>
+          <p class="footer__desc">
+            Mỗi ngôn ngữ mới, một chặng đường mới. Trung tâm đào tạo ngoại ngữ cho học viên từ 6 tuổi trở lên tại Hưng Yên.
+          </p>
+          <p class="footer__note">Website đồ án môn học – dữ liệu hiển thị là dữ liệu mẫu.</p>
+        </div>
+
+        <nav aria-labelledby="footer-nav-title">
+          <h3 class="footer__title" id="footer-nav-title">Liên kết nhanh</h3>
+          <ul class="footer__list">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="about.html">Giới thiệu</a></li>
+            <li><a href="courses.html">Khóa học</a></li>
+            <li><a href="classes.html">Lớp học &amp; lịch học</a></li>
+            <li><a href="teachers.html">Giáo viên</a></li>
+            <li><a href="news.html">Tin tức</a></li>
+            <li><a href="contact.html">Liên hệ</a></li>
+            <li><a href="dashboard.html">Khu vực quản trị</a></li>
+          </ul>
+        </nav>
+
+        <section aria-labelledby="footer-contact-title">
+          <h3 class="footer__title" id="footer-contact-title">Thông tin liên hệ</h3>
+          <address class="footer__address">
+            <ul class="footer__list">
+              <li>Số 18 Nguyễn Văn Linh, phường Hiến Nam, TP. Hưng Yên</li>
+              <li><a href="tel:02213862468">0221 3862 468</a></li>
+              <li><a href="mailto:tuyensinh@brightpath.edu.vn">tuyensinh@brightpath.edu.vn</a></li>
+              <li>Thứ 2 – Thứ 7, 08:00 – 20:30</li>
+            </ul>
+          </address>
+        </section>
+      </div>
+
+      <div class="footer__bottom">
+        <div class="container footer__bottom-inner">
+          <p>© 2026 Trung tâm Ngoại ngữ BrightPath. Đồ án 2 – Đại học Công nghệ Kỹ thuật Hưng Yên.</p>
+          <p>Sinh viên thực hiện: Đào Hải Đăng</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../js/admin-store.js"></script>
+    <script src="../js/public-data.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/pages.js"></script>
+  </body>
+</html>

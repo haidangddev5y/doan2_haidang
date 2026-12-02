@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Đào Hải Đăng" />
+    <meta name="description" content="Danh sách lớp học và lịch học công khai tại Trung tâm Ngoại ngữ BrightPath." />
+    <title>Lớp học &amp; lịch học – BrightPath Language Center</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/public.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+  </head>
+
+  <body>
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="index.html">
+          <span class="logo__mark">B</span>
+          <span class="logo__text">
+            <span class="logo__name">BrightPath</span>
+            <span class="logo__sub">Language Center</span>
+          </span>
+        </a>
+
+        <nav class="nav" id="main-nav" aria-label="Điều hướng chính">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="about.html">Giới thiệu</a></li>
+            <li><a class="nav__link" href="courses.html">Khóa học</a></li>
+            <li><a class="nav__link nav__link--active" href="classes.html" aria-current="page">Lớp học</a></li>
+            <li><a class="nav__link" href="teachers.html">Giáo viên</a></li>
+            <li><a class="nav__link" href="news.html">Tin tức</a></li>
+            <li><a class="nav__link" href="contact.html">Liên hệ</a></li>
+          </ul>
+          <a class="btn btn--primary nav__cta" href="dashboard.html">Khu vực quản trị</a>
+        </nav>
+
+        <div class="header__actions">
+          <a class="btn btn--primary header__cta" href="dashboard.html">Khu vực quản trị</a>
+          <button class="icon-btn" type="button" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Mở menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= ĐẦU TRANG ================= -->
+      <section class="page-head">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="index.html">Trang chủ</a></li>
+              <li aria-current="page">Lớp học &amp; lịch học</li>
+            </ol>
+          </nav>
+          <h1 class="page-head__title">Lớp học và lịch học</h1>
+          <p class="page-head__sub">
+            Các lớp học đang hoạt động hoặc chuẩn bị khai giảng tại trung tâm. Thông tin học viên không được hiển thị công
+            khai; sĩ số chỉ dùng để tham khảo khi chọn lớp.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="class-list-title">
+        <div class="container">
+          <h2 class="sr-only" id="class-list-title">Danh sách lớp học công khai</h2>
+
+          <form class="filters" id="class-filters" role="search">
+            <div class="field">
+              <label for="class-group">Khóa học</label>
+              <select id="class-group">
+                <option value="">Tất cả khóa học</option>
+                <option value="tieng-anh">Tiếng Anh</option>
+                <option value="tieng-nhat">Tiếng Nhật</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="class-day">Ngày học</label>
+              <select id="class-day">
+                <option value="">Tất cả các ngày</option>
+                <option value="2">Thứ 2</option>
+                <option value="3">Thứ 3</option>
+                <option value="4">Thứ 4</option>
+                <option value="5">Thứ 5</option>
+                <option value="6">Thứ 6</option>
+                <option value="7">Thứ 7</option>
+                <option value="8">Chủ nhật</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="class-slot">Khung giờ</label>
+              <select id="class-slot">
+                <option value="">Tất cả khung giờ</option>
+                <option value="sang">Buổi sáng</option>
+                <option value="toi">Buổi tối</option>
+              </select>
+            </div>
+            <p class="filters__actions">
+              <button class="btn btn--ghost" type="reset">Xoá bộ lọc</button>
+            </p>
+          </form>
+
+          <p class="filters__result" id="class-count" aria-live="polite">Hiển thị 5 lớp học</p>
+
+          <div class="table-wrap">
+            <table class="data-table" id="class-table">
+              <caption class="sr-only">Danh sách lớp học được phép công khai của trung tâm</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Lớp</th>
+                  <th scope="col">Khóa học</th>
+                  <th scope="col">Giáo viên</th>
+                  <th scope="col">Lịch học</th>
+                  <th scope="col">Phòng</th>
+                  <th scope="col">Sĩ số</th>
+                  <th scope="col">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="class-rows"></tbody>
+            </table>
+          </div>
+
+          <p class="empty" id="class-empty" hidden>
+            Không có lớp học phù hợp với bộ lọc đã chọn. Vui lòng chọn lại khóa học, ngày học hoặc khung giờ.
+          </p>
+
+          <div class="cta-band mt-lg">
+            <div>
+              <h2>Muốn xếp lớp theo khung giờ phù hợp?</h2>
+              <p>Liên hệ trung tâm để được tư vấn lớp học còn chỗ và phù hợp với lịch cá nhân.</p>
+            </div>
+            <p><a class="btn btn--gradient" href="contact.html">Liên hệ tư vấn</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div>
+          <a class="logo" href="index.html">
+            <span class="logo__mark">B</span>
+            <span class="logo__text">
+              <span class="logo__name">BrightPath</span>
+              <span class="logo__sub">Language Center</span>
+            </span>
+          </a>
+          <p class="footer__desc">
+            Mỗi ngôn ngữ mới, một chặng đường mới. Trung tâm đào tạo ngoại ngữ cho học viên từ 6 tuổi trở lên tại Hưng Yên.
+          </p>
+        </div>
+
+        <nav aria-labelledby="footer-nav-title">
+          <h3 class="footer__title" id="footer-nav-title">Liên kết nhanh</h3>
+          <ul class="footer__list">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="about.html">Giới thiệu</a></li>
+            <li><a href="courses.html">Khóa học</a></li>
+            <li><a href="classes.html">Lớp học &amp; lịch học</a></li>
+            <li><a href="teachers.html">Giáo viên</a></li>
+            <li><a href="news.html">Tin tức</a></li>
+            <li><a href="contact.html">Liên hệ</a></li>
+            <li><a href="dashboard.html">Khu vực quản trị</a></li>
+          </ul>
+        </nav>
+
+        <section aria-labelledby="footer-contact-title">
+          <h3 class="footer__title" id="footer-contact-title">Thông tin liên hệ</h3>
+          <address class="footer__address">
+            <ul class="footer__list">
+              <li>Số 18 Nguyễn Văn Linh, phường Hiến Nam, TP. Hưng Yên</li>
+              <li><a href="tel:02213862468">0221 3862 468</a></li>
+              <li><a href="mailto:tuyensinh@brightpath.edu.vn">tuyensinh@brightpath.edu.vn</a></li>
+              <li>Thứ 2 – Thứ 7, 08:00 – 20:30</li>
+            </ul>
+          </address>
+        </section>
+      </div>
+
+      <div class="footer__bottom">
+        <div class="container footer__bottom-inner">
+          <p>© 2026 Trung tâm Ngoại ngữ BrightPath. Đồ án 2 – Đại học Công nghệ Kỹ thuật Hưng Yên.</p>
+          <p>Sinh viên thực hiện: Đào Hải Đăng</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../js/admin-store.js"></script>
+    <script src="../js/public-data.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/pages.js"></script>
+  </body>
+</html>

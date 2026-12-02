@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Đào Hải Đăng" />
+    <meta name="description" content="Quản lý khóa học của Trung tâm Ngoại ngữ BrightPath: xem, thêm, sửa, xóa và theo dõi trạng thái khóa học." />
+    <title>Quản lý khóa học – Quản trị BrightPath</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <link rel="stylesheet" href="../css/admin-pages.css" />
+  </head>
+
+  <body class="admin">
+    <div class="admin__shell">
+      <!-- ================= SIDEBAR ================= -->
+      <aside class="sidebar" id="sidebar" aria-label="Khu vực điều hướng quản trị">
+        <div class="sidebar__brand">
+          <a class="logo" href="../html/index.html">
+            <span class="logo__mark">B</span>
+            <span class="logo__text">
+              <span class="logo__name">BrightPath</span>
+              <span class="logo__sub">Language Center</span>
+            </span>
+          </a>
+        </div>
+
+        <nav class="sidebar__nav" aria-label="Điều hướng quản trị">
+          <a class="sidebar__item" href="../html/dashboard.html">Tổng quan</a>
+          <p class="sidebar__group" id="group-manage">Phân hệ quản lý</p>
+          <ul class="sidebar__list" aria-labelledby="group-manage">
+            <li><a class="sidebar__item sidebar__item--active" href="courses.html" aria-current="page">Quản lý khóa học</a></li>
+            <li><a class="sidebar__item" href="classes.html">Quản lý lớp học</a></li>
+            <li><a class="sidebar__item" href="teachers.html">Quản lý giáo viên</a></li>
+            <li><a class="sidebar__item" href="students.html">Quản lý học viên</a></li>
+            <li><a class="sidebar__item" href="rooms.html">Quản lý phòng học</a></li>
+            <li><a class="sidebar__item" href="schedules.html">Quản lý lịch học</a></li>
+            <li><a class="sidebar__item" href="news.html">Quản lý tin tức</a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar__user">
+          <span class="avatar" aria-hidden="true">HĐ</span>
+          <div>
+            <p class="sidebar__user-name">Đào Hải Đăng</p>
+            <p class="sidebar__user-role">Quản trị viên</p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="admin__main">
+        <!-- ================= HEADER ================= -->
+        <header class="admin-header">
+          <div class="admin-header__inner">
+            <div class="admin-header__left">
+              <button class="icon-btn" type="button" id="sidebar-toggle" aria-label="Mở menu quản trị">☰</button>
+              <div>
+                <p class="admin-header__title">Khu vực quản trị</p>
+                <p class="admin-header__sub">Dữ liệu mô phỏng – lưu trong trình duyệt</p>
+              </div>
+            </div>
+
+            <div class="admin-header__right">
+              <a class="btn btn--ghost btn--sm" href="../html/index.html">Xem website</a>
+              <div class="admin-user">
+                <span class="avatar avatar--sm" aria-hidden="true">HĐ</span>
+                <span>
+                  <span class="admin-user__name">Đào Hải Đăng</span>
+                  <span class="admin-user__role">Quản trị viên</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- ================= NỘI DUNG ================= -->
+        <main class="admin__content">
+          <div class="admin__container">
+            <section class="banner banner--split" aria-labelledby="page-title">
+              <div>
+                <p class="banner__eyebrow">Phân hệ quản lý</p>
+                <h1 class="banner__title" id="page-title">Quản lý khóa học</h1>
+                <p class="banner__sub">Theo dõi chương trình đào tạo, thời lượng, học phí và trạng thái mở tuyển sinh của từng khóa.</p>
+              </div>
+              <p class="banner__actions">
+                <button class="btn btn--gradient" type="button" id="btn-add">+ Thêm khóa học</button>
+              </p>
+            </section>
+
+            <section class="panel" aria-labelledby="list-title">
+              <header class="panel__head">
+                <div>
+                  <h2 class="panel__title" id="list-title">Danh sách khóa học</h2>
+                  <p class="panel__meta" id="result-count">Đang tải dữ liệu…</p>
+                </div>
+              </header>
+
+              <form class="toolbar" id="filter-form" role="search">
+                <div class="field">
+                  <label class="field__label" for="search">Tìm kiếm</label>
+                  <input class="input" type="search" id="search" name="search" placeholder="Nhập mã hoặc tên khóa học" />
+                </div>
+                <div class="field">
+                  <label class="field__label" for="filter-trinh-do">Trình độ</label>
+                  <select class="input" id="filter-trinh-do" name="trinhDo">
+                    <option value="">Tất cả trình độ</option>
+                    <option value="Sơ cấp">Sơ cấp</option>
+                    <option value="Trung cấp">Trung cấp</option>
+                    <option value="Cao cấp">Cao cấp</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="filter-trang-thai">Trạng thái</label>
+                  <select class="input" id="filter-trang-thai" name="trangThai">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="dangMo">Đang mở</option>
+                    <option value="tamDung">Tạm ngưng</option>
+                    <option value="ngung">Đã ngừng</option>
+                  </select>
+                </div>
+                <p class="toolbar__actions">
+                  <button class="btn btn--ghost btn--sm" type="reset" id="btn-reset">Xóa bộ lọc</button>
+                </p>
+              </form>
+
+              <div class="table-wrap">
+                <table class="table">
+                  <caption class="sr-only">Danh sách khóa học của trung tâm</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Mã</th>
+                      <th scope="col">Tên khóa học</th>
+                      <th scope="col">Ngôn ngữ</th>
+                      <th scope="col">Trình độ</th>
+                      <th scope="col">Thời lượng</th>
+                      <th scope="col">Học phí</th>
+                      <th scope="col">Trạng thái</th>
+                      <th scope="col">Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rows"></tbody>
+                </table>
+                <p class="empty" id="empty" hidden>Không tìm thấy khóa học phù hợp với bộ lọc hiện tại.</p>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlay" hidden></div>
+    <output class="toast-area" id="toast-area" aria-live="polite"></output>
+
+    <!-- ================= HỘP THOẠI THÊM / SỬA ================= -->
+    <dialog class="modal" id="dlg-form" aria-labelledby="form-title">
+      <form id="form-khoa-hoc" novalidate>
+        <header class="modal__head">
+          <h2 class="modal__title" id="form-title">Thêm khóa học</h2>
+          <button class="modal__close" type="button" data-close aria-label="Đóng">×</button>
+        </header>
+
+        <div class="modal__body">
+          <div class="form-grid">
+            <div class="field">
+              <label class="field__label" for="maKhoaHoc">Mã khóa học</label>
+              <input class="input" type="text" id="maKhoaHoc" name="maKhoaHoc" maxlength="10" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="tenKhoaHoc">Tên khóa học</label>
+              <input class="input" type="text" id="tenKhoaHoc" name="tenKhoaHoc" maxlength="120" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="ngonNgu">Ngôn ngữ</label>
+              <select class="input" id="ngonNgu" name="ngonNgu">
+                <option value="Tiếng Anh">Tiếng Anh</option>
+                <option value="Tiếng Nhật">Tiếng Nhật</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="trinhDo">Trình độ</label>
+              <select class="input" id="trinhDo" name="trinhDo">
+                <option value="Sơ cấp">Sơ cấp</option>
+                <option value="Trung cấp">Trung cấp</option>
+                <option value="Cao cấp">Cao cấp</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="thoiLuong">Thời lượng (số buổi)</label>
+              <input class="input" type="number" id="thoiLuong" name="thoiLuong" min="1" step="1" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="hocPhi">Học phí (VNĐ)</label>
+              <input class="input" type="number" id="hocPhi" name="hocPhi" min="0" step="100000" />
+            </div>
+            <div class="field field--wide">
+              <label class="field__label" for="trangThai">Trạng thái</label>
+              <select class="input" id="trangThai" name="trangThai">
+                <option value="dangMo">Đang mở (hiển thị công khai)</option>
+                <option value="tamDung">Tạm ngưng</option>
+                <option value="ngung">Đã ngừng</option>
+              </select>
+            </div>
+            <div class="field field--wide">
+              <label class="field__label" for="moTa">Mô tả khóa học</label>
+              <textarea class="input" id="moTa" name="moTa" rows="3" maxlength="400"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <footer class="modal__foot">
+          <button class="btn btn--ghost btn--sm" type="button" data-close>Hủy</button>
+          <button class="btn btn--gradient btn--sm" type="submit">Lưu khóa học</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- ================= HỘP THOẠI CHI TIẾT ================= -->
+    <dialog class="modal" id="dlg-view" aria-labelledby="view-title">
+      <header class="modal__head">
+        <h2 class="modal__title" id="view-title">Chi tiết khóa học</h2>
+        <button class="modal__close" type="button" data-close aria-label="Đóng">×</button>
+      </header>
+      <div class="modal__body">
+        <dl class="detail-list" id="view-body"></dl>
+      </div>
+      <footer class="modal__foot">
+        <button class="btn btn--ghost btn--sm" type="button" data-close>Đóng</button>
+      </footer>
+    </dialog>
+
+    <!-- ================= HỘP THOẠI XÁC NHẬN XÓA ================= -->
+    <dialog class="modal modal--sm" id="dlg-confirm" aria-labelledby="confirm-title">
+      <header class="modal__head">
+        <h2 class="modal__title" id="confirm-title">Xác nhận xóa</h2>
+        <button class="modal__close" type="button" data-close aria-label="Đóng">×</button>
+      </header>
+      <div class="modal__body">
+        <p id="confirm-text">Bạn có chắc muốn xóa bản ghi này?</p>
+      </div>
+      <footer class="modal__foot">
+        <button class="btn btn--ghost btn--sm" type="button" data-close>Hủy</button>
+        <button class="btn btn--danger btn--sm" type="button" id="confirm-ok">Xóa khóa học</button>
+      </footer>
+    </dialog>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/admin-store.js"></script>
+    <script src="../js/admin-courses.js"></script>
+  </body>
+</html>

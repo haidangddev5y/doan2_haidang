@@ -1,0 +1,363 @@
+/* =====================================================================
+   admin-pages.css – Thành phần dùng chung cho các trang quản trị dữ liệu
+   (banner có nút thao tác, thanh lọc, bảng có thao tác, hộp thoại, toast)
+   Dùng kèm base.css + admin.css, giữ đúng phong cách của Dashboard.
+   ===================================================================== */
+
+/* ---------- Banner có nút thao tác chính ---------- */
+.banner--split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.banner__actions {
+  margin: 0;
+}
+
+/* ---------- Thanh tìm kiếm và lọc ---------- */
+.toolbar {
+  display: grid;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  background: #fbfdff;
+}
+
+.toolbar__actions {
+  display: flex;
+  align-items: flex-end;
+  margin: 0;
+}
+
+.field__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field__error {
+  margin: 0;
+  font-size: 0.72rem;
+  color: #dc2626;
+}
+
+.field.has-error .input {
+  border-color: #fca5a5;
+  background: #fff7f7;
+}
+
+.input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.input:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.3);
+  outline-offset: 1px;
+  border-color: var(--primary);
+}
+
+textarea.input {
+  min-height: 74px;
+  resize: vertical;
+}
+
+/* Ô chọn có gắn nhãn phụ (ví dụ: công khai / không công khai) */
+.field--check {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.field--check .field__label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* ---------- Bảng: nhóm thao tác trên từng dòng ---------- */
+.table__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.link-btn {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.link-btn:hover {
+  border-color: #bfd7fe;
+  background: #f5f9ff;
+}
+
+.link-btn--danger {
+  color: #dc2626;
+}
+
+.link-btn--danger:hover {
+  border-color: #fecaca;
+  background: #fff5f5;
+}
+
+/* ---------- Nhãn trạng thái bổ sung ---------- */
+/* ---------- Trạng thái đang tải và trạng thái rỗng ---------- */
+.skeleton-row td {
+  padding: 14px 16px;
+}
+
+.skeleton {
+  display: block;
+  height: 12px;
+  width: 100%;
+  border-radius: 999px;
+  background-image: linear-gradient(90deg, #eef2f9 0%, #f8fbff 50%, #eef2f9 100%);
+  background-size: 200% 100%;
+  animation: bp-skeleton 1.1s ease-in-out infinite;
+}
+
+@keyframes bp-skeleton {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.empty {
+  margin: 0;
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.empty[hidden] {
+  display: none;
+}
+
+/* ---------- Hộp thoại (thêm/sửa, xem chi tiết, xác nhận xóa) ---------- */
+.modal {
+  width: min(680px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 40px 80px -40px rgba(23, 43, 77, 0.45);
+}
+
+.modal--sm {
+  width: min(440px, calc(100vw - 32px));
+}
+
+.modal::backdrop {
+  background: rgba(23, 43, 77, 0.38);
+}
+
+.modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal__title {
+  font-size: 1rem;
+}
+
+.modal__close {
+  height: 30px;
+  width: 30px;
+  flex: none;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal__close:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.modal__body {
+  max-height: min(66vh, 560px);
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.modal__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 18px 18px;
+  background: #fbfdff;
+}
+
+.modal p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.form-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.field--wide {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Danh sách mô tả trong hộp thoại chi tiết ---------- */
+.detail-list {
+  display: grid;
+  grid-template-columns: minmax(110px, 170px) 1fr;
+  gap: 10px 18px;
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+.detail-list dt {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.detail-list dd {
+  margin: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Xem trước tin tức ---------- */
+.preview__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.preview__title {
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+}
+
+.preview__text {
+  margin-bottom: 10px !important;
+  color: var(--muted);
+}
+
+/* ---------- Thông báo nhanh ---------- */
+.toast-area {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast {
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid #a7f3d0;
+  border-radius: 12px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 18px 36px -24px rgba(23, 43, 77, 0.5);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast--info {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.toast.is-out {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* ---------- Nút nguy hiểm ---------- */
+.btn--danger {
+  background-image: linear-gradient(100deg, #dc2626, #ef4444);
+  color: #fff;
+  box-shadow: 0 12px 26px -18px rgba(220, 38, 38, 0.9);
+}
+
+.btn--danger:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+/* ---------- Màn hình lớn ---------- */
+@media (min-width: 768px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toolbar {
+    grid-template-columns: 1.4fr 1fr 1fr auto;
+    align-items: end;
+  }
+}
+
+/* ---------- Màn hình nhỏ ---------- */
+@media (max-width: 560px) {
+  .detail-list {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .detail-list dd {
+    margin-bottom: 10px;
+  }
+
+  .banner__actions .btn {
+    width: 100%;
+  }
+
+  .modal__foot .btn {
+    flex: 1;
+  }
+}
